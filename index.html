@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ALL INDIA PROPERTY | Premium Real Estate Network</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #0f172a;
+            --gold: #fbbf24;
+            --text-main: #f8fafc;
+            --text-dim: #94a3b8;
+            --glass: rgba(255, 255, 255, 0.03);
+            --glass-border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: #020617;
+            color: var(--text-main);
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        .bg-animate {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1e293b 0%, #020617 100%);
+        }
+
+        .orb {
+            position: absolute;
+            width: 500px; height: 500px;
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.08) 0%, transparent 70%);
+            border-radius: 50%;
+            filter: blur(80px);
+            top: -10%; right: -10%;
+            animation: float 15s infinite alternate;
+        }
+
+        @keyframes float {
+            from { transform: translate(0, 0); }
+            to { transform: translate(-100px, 100px); }
+        }
+
+        .wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            min-height: 100vh;
+        }
+
+        .main-container {
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            gap: 60px;
+            max-width: 1200px;
+            width: 100%;
+            align-items: center;
+        }
+
+        .hero-text h1 { font-size: 3.8rem; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+        .hero-text h1 span { color: var(--gold); display: block; }
+        .hero-text p { color: var(--text-dim); font-size: 1.2rem; margin-bottom: 30px; }
+
+        .stats { display: flex; gap: 40px; margin-top: 40px; border-top: 1px solid var(--glass-border); padding-top: 30px; }
+        .stat-item h3 { color: var(--gold); font-size: 1.8rem; }
+        .stat-item p { font-size: 0.85rem; color: var(--text-dim); }
+
+        .card {
+            background: var(--glass);
+            padding: 45px;
+            border-radius: 35px;
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(25px);
+            box-shadow: 0 30px 60px -12px rgba(0,0,0,0.8);
+        }
+
+        .form-header { margin-bottom: 30px; border-left: 4px solid var(--gold); padding-left: 20px; }
+        .form-header h2 { font-size: 1.8rem; letter-spacing: -0.5px; }
+        .form-header p { font-size: 0.9rem; color: var(--gold); margin-top: 5px; }
+
+        .form-group { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-size: 0.85rem; font-weight: 500; color: var(--text-dim); }
+
+        .input-box { position: relative; }
+        .input-box i {
+            position: absolute;
+            left: 18px; top: 50%;
+            transform: translateY(-50%);
+            color: var(--gold);
+            font-size: 1rem;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 15px 15px 15px 50px;
+            background: rgba(15, 23, 42, 0.7);
+            border: 1px solid var(--glass-border);
+            border-radius: 14px;
+            color: white;
+            font-size: 1rem;
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        select:focus, input:focus { border-color: var(--gold); background: rgba(15, 23, 42, 0.95); outline: none; }
+
+        .grid-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+
+        button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, var(--gold) 0%, #d97706 100%);
+            color: #000;
+            border: none;
+            border-radius: 14px;
+            font-weight: 800;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            transition: 0.4s ease;
+        }
+
+        button:hover { transform: translateY(-4px); box-shadow: 0 15px 30px rgba(251, 191, 36, 0.3); }
+        button:disabled { opacity: 0.6; cursor: not-allowed; }
+
+        #overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(2, 6, 23, 0.98);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+
+        .success-box { background: #0f172a; padding: 50px; border-radius: 30px; border: 1px solid var(--gold); max-width: 400px; }
+        .success-box i { font-size: 5rem; color: var(--gold); margin-bottom: 25px; }
+
+        @media (max-width: 968px) {
+            .main-container { grid-template-columns: 1fr; }
+            .hero-text h1 { font-size: 2.8rem; text-align: center; }
+            .hero-text p { text-align: center; }
+            .stats { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="bg-animate"><div class="orb"></div></div>
+
+<div class="wrapper">
+    <div class="main-container">
+        
+        <div class="hero-text">
+            <div style="background: rgba(251,191,36,0.1); color: var(--gold); padding: 6px 18px; border-radius: 50px; display: inline-block; font-size: 0.9rem; margin-bottom: 20px; font-weight: 600;">
+                <i class="fas fa-crown"></i> Premium Real Estate Network
+            </div>
+            <h1>Invest in <span>Your Future.</span></h1>
+            <p>Connect with top-tier property consultants across India. All inquiries are delivered instantly to our expert desk.</p>
+            
+            <div class="stats">
+                <div class="stat-item"><h3>28</h3><p>States</p></div>
+                <div class="stat-item"><h3>500+</h3><p>Cities</p></div>
+                <div class="stat-item"><h3>24/7</h3><p>Support</p></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="form-header">
+                <h2>Get a Callback</h2>
+                <p>Form sent directly to: <b>Owner Desk</b></p>
+            </div>
+
+            <form id="propForm" action="https://formspree.io/f/xjgazglw" method="POST">
+                
+                <div class="form-group">
+                    <label>Client Name</label>
+                    <div class="input-box">
+                        <i class="fas fa-user-tie"></i>
+                        <input type="text" name="Full_Name" placeholder="Enter your full name" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>WhatsApp Number</label>
+                    <div class="input-box">
+                        <i class="fab fa-whatsapp"></i>
+                        <input type="tel" name="Mobile_No" placeholder="10-digit mobile number" pattern="[6-9]{1}[0-9]{9}" required>
+                    </div>
+                </div>
+
+                <div class="grid-inputs">
+                    <div class="form-group">
+                        <label>State</label>
+                        <div class="input-box">
+                            <i class="fas fa-map-marked-alt" style="left: 15px;"></i>
+                            <select id="state" name="Selected_State" onchange="populateCities()" style="padding-left: 45px;" required>
+                                <option value="">State</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>City</label>
+                        <div class="input-box">
+                            <i class="fas fa-city" style="left: 15px;"></i>
+                            <select id="city" name="Selected_City" style="padding-left: 45px;" disabled required>
+                                <option value="">City</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Specific Locality / Village</label>
+                    <div class="input-box">
+                        <i class="fas fa-search-location"></i>
+                        <input type="text" name="Area_Locality" placeholder="e.g. Sector 44 or Model Town" required>
+                    </div>
+                </div>
+
+                <input type="hidden" name="_subject" value="New Property Inquiry: All India Property">
+
+                <button type="submit" id="submitBtn">
+                    Submit Interest <i class="fas fa-arrow-right"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div id="overlay">
+    <div class="success-box">
+        <i class="fas fa-check-double"></i>
+        <h2>Thank You!</h2>
+        <p style="color: var(--text-dim); margin-top: 15px; line-height: 1.6;">We have received your request. Our local expert will contact you shortly.</p>
+        <button onclick="closeOverlay()" style="width: auto; margin: 30px auto 0; padding: 12px 40px; background: var(--gold); border-radius: 10px; border:none; font-weight:bold; cursor:pointer;">Exit</button>
+    </div>
+</div>
+
+<script>
+    // --- FULL DATASET ---
+    const locationData = {
+        "Andhra Pradesh": ["Visakhapatnam", "Vijayawada", "Guntur", "Nellore", "Kurnool", "Tirupati", "Rajahmundry", "Kakinada", "Kadapa", "Anantapur"],
+        "Arunachal Pradesh": ["Itanagar", "Naharlagun", "Pasighat", "Tawang", "Ziro"],
+        "Assam": ["Guwahati", "Silchar", "Dibrugarh", "Jorhat", "Nagaon", "Tinsukia", "Tezpur"],
+        "Bihar": ["Patna", "Gaya", "Bhagalpur", "Muzaffarpur", "Purnia", "Darbhanga", "Arrah", "Begusarai", "Katihar"],
+        "Chhattisgarh": ["Raipur", "Bhilai", "Bilaspur", "Korba", "Rajnandgaon", "Jagdalpur", "Ambikapur"],
+        "Goa": ["Panaji", "Margoa", "Vasco da Gama", "Mapusa", "Ponda"],
+        "Gujarat": ["Ahmedabad", "Surat", "Vadodara", "Rajkot", "Bhavnagar", "Jamnagar", "Junagadh", "Gandhinagar", "Anand", "Morbi"],
+        "Haryana": ["Faridabad", "Gurugram", "Panipat", "Ambala", "Yamunanagar", "Rohtak", "Hisar", "Karnal", "Sonipat"],
+        "Himachal Pradesh": ["Shimla", "Dharamshala", "Solan", "Mandi", "Palampur", "Kullu", "Baddi"],
+        "Jharkhand": ["Jamshedpur", "Dhanbad", "Ranchi", "Bokaro", "Deoghar", "Phusro", "Hazaribagh"],
+        "Karnataka": ["Bengaluru", "Hubballi-Dharwad", "Mysuru", "Kalaburagi", "Mangaluru", "Belagavi", "Davangere", "Ballari", "Vijayapura"],
+        "Kerala": ["Thiruvananthapuram", "Kochi", "Kozhikode", "Kollam", "Thrissur", "Alappuzha", "Palakkad", "Malappuram"],
+        "Madhya Pradesh": ["Indore", "Bhopal", "Jabalpur", "Gwalior", "Ujjain", "Sagar", "Dewas", "Satna", "Ratlam"],
+        "Maharashtra": ["Mumbai", "Pune", "Nagpur", "Thane", "Pimpri-Chinchwad", "Nashik", "Kalyan-Dombivli", "Vasai-Virar", "Aurangabad", "Navi Mumbai", "Solapur", "Mira-Bhayandar", "Amravati"],
+        "Manipur": ["Imphal", "Thoubal", "Bishnupur", "Churachandpur"],
+        "Meghalaya": ["Shillong", "Tura", "Jowai", "Nongpoh"],
+        "Mizoram": ["Aizawl", "Lunglei", "Saiha", "Champhai"],
+        "Nagaland": ["Dimapur", "Kohima", "Mokokchung", "Tuensang"],
+        "Odisha": ["Bhubaneswar", "Cuttack", "Rourkela", "Berhampur", "Sambalpur", "Puri", "Balasore", "Bhadrak"],
+        "Punjab": ["Ludhiana", "Amritsar", "Jalandhar", "Patiala", "Bathinda", "Mohali", "Hoshiarpur", "Pathankot"],
+        "Rajasthan": ["Jaipur", "Jodhpur", "Kota", "Bikaner", "Ajmer", "Udaipur", "Bhilwara", "Alwar", "Sikar", "Pali"],
+        "Sikkim": ["Gangtok", "Namchi", "Geyzing", "Mangan"],
+        "Tamil Nadu": ["Chennai", "Coimbatore", "Madurai", "Tiruchirappalli", "Salem", "Tiruppur", "Erode", "Vellore", "Thoothukudi", "Nagercoil"],
+        "Telangana": ["Hyderabad", "Warangal", "Nizamabad", "Karimnagar", "Ramagundam", "Khammam", "Mahbubnagar"],
+        "Tripura": ["Agartala", "Udaipur", "Dharmanagar", "Kailasahar"],
+        "Uttar Pradesh": ["Lucknow", "Kanpur", "Ghaziabad", "Agra", "Meerut", "Varanasi", "Prayagraj", "Bareilly", "Aligarh", "Moradabad", "Noida", "Firozabad", "Gorakhpur", "Jhansi"],
+        "Uttarakhand": ["Dehradun", "Haridwar", "Roorkee", "Haldwani", "Rudrapur", "Kashipur", "Rishikesh"],
+        "West Bengal": ["Kolkata", "Howrah", "Asansol", "Siliguri", "Durgapur", "Bardhaman", "Malda", "Baharampur", "Habra"],
+        "Delhi": ["New Delhi", "North Delhi", "South Delhi", "East Delhi", "West Delhi", "Dwarka", "Rohini"],
+        "Jammu and Kashmir": ["Srinagar", "Jammu", "Anantnag", "Baramulla"],
+        "Ladakh": ["Leh", "Kargil"],
+        "Chandigarh": ["Chandigarh City"],
+        "Puducherry": ["Puducherry City", "Karaikal", "Mahe"]
+    };
+
+    const stateDrop = document.getElementById('state');
+    const cityDrop = document.getElementById('city');
+
+    window.onload = () => {
+        Object.keys(locationData).sort().forEach(s => {
+            stateDrop.add(new Option(s, s));
+        });
+    };
+
+    function populateCities() {
+        const s = stateDrop.value;
+        cityDrop.innerHTML = '<option value="">City</option>';
+        if(!s) { cityDrop.disabled = true; return; }
+        cityDrop.disabled = false;
+        locationData[s].sort().forEach(c => cityDrop.add(new Option(c, c)));
+    }
+
+    // Formspree AJAX Logic
+    var form = document.getElementById("propForm");
+    
+    async function handleSubmit(event) {
+      event.preventDefault();
+      var overlay = document.getElementById("overlay");
+      var data = new FormData(event.target);
+      var btn = document.getElementById("submitBtn");
+      
+      btn.innerHTML = "Processing... <i class='fas fa-circle-notch fa-spin'></i>";
+      btn.disabled = true;
+
+      fetch(event.target.action, {
+        method: form.method,
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      }).then(response => {
+        if (response.ok) {
+          overlay.style.display = "flex";
+          form.reset();
+          cityDrop.disabled = true;
+          btn.innerHTML = "Submit Interest <i class='fas fa-arrow-right'></i>";
+          btn.disabled = false;
+        } else {
+          alert("Submission failed. Please check your Formspree account setup.");
+          btn.disabled = false;
+        }
+      }).catch(error => {
+        alert("Network error. Please try again later.");
+        btn.disabled = false;
+      });
+    }
+    form.addEventListener("submit", handleSubmit)
+
+    function closeOverlay() {
+        document.getElementById('overlay').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>
